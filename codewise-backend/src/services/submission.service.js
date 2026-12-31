@@ -28,6 +28,13 @@ async function submitproblem(req) {
 
 // types of code error :- runtimerror, compilererror,wrong answer
         const testcases = problem.hiddentestcases;
+        if (!Array.isArray(testcases) || testcases.length === 0) {
+            return {
+                success: false,
+                verdict: "Judging Unavailable",
+                message: "No hidden test cases are configured for this problem."
+            };
+        }
 
         let runtime = "";
         let memory = "";
